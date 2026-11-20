@@ -47,12 +47,7 @@ class RggGenerator:
 
     for i in range(len(nodes)):
       nodes_to_consider.remove(nodes[i])
-
       for j in range(len(nodes_to_consider)):
-
-        # print(nodes[i].getId())
-        # print(nodes_to_consider[j].getId())
-
         if RggGenerator.has_edge(nodes[i], nodes_to_consider[j]):
           edges.append(Edge(nodes[i], nodes_to_consider[j]))
 
