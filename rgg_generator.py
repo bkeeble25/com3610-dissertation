@@ -1,3 +1,7 @@
+from node import Node
+import random
+
+
 class RggGenerator:
   # Represents the disk drawn around each node such that any other nodes within this disk
   #  will be connected to it
@@ -10,8 +14,16 @@ class RggGenerator:
     nodes = []
 
     for i in range(num_nodes):
-      
+      random_x = random.random()
+      random_y = random.random()
+
+      current_node = Node(random_x, random_y)
+      nodes.append(current_node)
 
     # Iterate through each node and assign it an edge
+    for node in nodes:
 
+      
     # Exports this graph into file 
+
+RggGenerator.generate_graph(10)
