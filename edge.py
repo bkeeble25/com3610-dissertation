@@ -5,4 +5,4 @@ class Edge:
     self.endNode = node2
 
   def __str__(self):
-    return f"{self.startNode.getId()} {self.startNode.getId()}"
+    return f"{self.startNode.getId()} {self.endNode.getId()}"
