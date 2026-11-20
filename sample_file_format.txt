@@ -1,0 +1,5 @@
+# Header line
+3 3 # Info line stating number of vertices and edges
+1 2 # Example edge line displaying start and end vertex of each edge
+2 3
+3 1
