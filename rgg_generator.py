@@ -8,8 +8,8 @@ import time
 
 class RggGenerator:
   # Represents the disk drawn around each node such that any other nodes within this disk
-  #  will be connected to it
-  distance = 2
+  #  will be connected to it. This is a default variable which can be overwritten
+  distance = 0.2
 
 
   # Calculates the Euclidean distance between node1 and node2 and if the distance is less
@@ -21,7 +21,10 @@ class RggGenerator:
 
   # Generates a RGG with 'num_nodes' many nodes.
   # The graph is enclosed in a 2D unit cube [0, 1]^2
-  def generate_graph(num_nodes : int):
+  def generate_graph(num_nodes : int, distance : float):
+    if distance > 0:
+      RggGenerator.distance = distance
+
     # Create each node and assign it a coordinate
     nodes = []
 
@@ -47,6 +50,8 @@ class RggGenerator:
 
     for i in range(len(nodes)):
       nodes_to_consider.remove(nodes[i])
+      if (i % (len(nodes) / 100) == 0):
+        print(f"{round(i / len(nodes) * 100)}% completed")
       for j in range(len(nodes_to_consider)):
         if RggGenerator.has_edge(nodes[i], nodes_to_consider[j]):
           edges.append(Edge(nodes[i], nodes_to_consider[j]))
@@ -64,6 +69,22 @@ class RggGenerator:
           print(f"{edge}", file=f)
 
     print("File completed")
-    
 
-RggGenerator.generate_graph(4)
+start = time.perf_counter()
+
+NUMBER_OF_NODES = 50000
+
+# Used when calcaulting distance for connectivity, 4.6 was calculated by Penrose to achive
+# connectivity of large graphs with probability > 99%
+SHIFT_PARAMETER = 4.6
+
+# Calulates the distance using Penrose's formula with 'num_nodes' to achieve overall 
+# graph connectivity with high probability
+distance = ((math.log(NUMBER_OF_NODES) + SHIFT_PARAMETER)/(math.pi * NUMBER_OF_NODES)) ** 0.5
+
+print(f"distance: {distance}")
+
+RggGenerator.generate_graph(NUMBER_OF_NODES, distance)
+
+elapsed = time.perf_counter() - start
+print(f"Elapsed time: {elapsed:.4f} seconds")
