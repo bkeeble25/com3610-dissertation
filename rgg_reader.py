@@ -1,6 +1,7 @@
 from itertools import islice
 from node import Node
 from edge import Edge
+import random
 
 
 class RggReader:
@@ -36,7 +37,7 @@ class RggReader:
         i = 1
         for line in islice(file, int(info_header[0])):
           clean_line = line.rstrip("\n").split()
-          nodes.append(Node(-1, -1, i))
+          nodes.append(Node(random.random(), random.random(), i))
           i += 1
           
       # Adds the edges if the file type contains them

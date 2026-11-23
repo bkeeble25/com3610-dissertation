@@ -95,7 +95,7 @@ distance = ((math.log(NUMBER_OF_NODES) + SHIFT_PARAMETER)/(math.pi * NUMBER_OF_N
 
 print(f"distance: {distance}")
 
-RggGenerator.generate_graph(NUMBER_OF_NODES, distance, True)
+RggGenerator.generate_graph(NUMBER_OF_NODES, distance, False)
 
 elapsed = time.perf_counter() - start
 print(f"Elapsed time: {elapsed:.4f} seconds")

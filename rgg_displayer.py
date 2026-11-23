@@ -2,19 +2,25 @@ from rgg_reader import RggReader
 import matplotlib.pyplot as plt
 
 
-reader = RggReader("graphs/graph_coords500.txt")
+reader = RggReader("graphs/graph_500.txt")
 nodes, edges = reader.read_rgg_graph()
 
 fig, ax = plt.subplots(figsize=(1, 1))
 ax.set_aspect("equal", adjustable="box")
 
 # Draw edges first (zorder=1)
+i = 0
 for edge in edges:
+  if i % 500 == 0:
+    print(f"{i} edges drawn")
+
   start = edge.startNode
   end = edge.endNode
   x_vals = [start.x, end.x]
   y_vals = [start.y, end.y]
   ax.plot(x_vals, y_vals, color="gray", linewidth=0.5, zorder=1)
+
+  i +=1
 
 # Draw nodes and labels on top (zorder=2 and 3)
 for node in nodes:
