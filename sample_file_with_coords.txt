@@ -1,5 +1,5 @@
 # Header line
-3 3 # Info line stating number of vertices and edges
+3 3 COORDS # Info line stating number of vertices and edges, 'COORDS' refers to file containing coords
 1 0.1 0.8 # States each node and its position in coordinates space [0,1]^2 
 2 0.2 0.3
 3 0.6 0.7
