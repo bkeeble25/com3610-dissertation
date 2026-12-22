@@ -2,7 +2,7 @@ from rgg_reader import RggReader
 import matplotlib.pyplot as plt
 
 
-reader = RggReader("graphs/graph_500.txt")
+reader = RggReader("graphs/graph_coords500.txt")
 nodes, edges = reader.read_rgg_graph()
 
 fig, ax = plt.subplots(figsize=(1, 1))
@@ -24,7 +24,7 @@ for edge in edges:
 
 # Draw nodes and labels on top (zorder=2 and 3)
 for node in nodes:
-  ax.scatter(node.x, node.y, s=20, color="#000000", edgecolors="black", zorder=2)
+  ax.scatter(node.x, node.y, s=10, color="#000000", edgecolors="black", zorder=2)
 
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1)

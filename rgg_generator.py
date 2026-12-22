@@ -83,19 +83,20 @@ class RggGenerator:
   
 start = time.perf_counter()
 
-NUMBER_OF_NODES = 500
+NUMBER_OF_NODES = 1000
 
 # Used when calcaulting distance for connectivity, 4.6 was calculated by Penrose to achive
 # connectivity of large graphs with probability > 99%
-SHIFT_PARAMETER = 4.6
+SHIFT_PARAMETER = 0
 
 # Calulates the distance using Penrose's formula with 'num_nodes' to achieve overall 
 # graph connectivity with high probability
-distance = ((math.log(NUMBER_OF_NODES) + SHIFT_PARAMETER)/(math.pi * NUMBER_OF_NODES)) ** 0.5
+# distance = ((math.log(NUMBER_OF_NODES) + SHIFT_PARAMETER)/(math.pi * NUMBER_OF_NODES)) ** 0.5
+distance = 0.03
 
 print(f"distance: {distance}")
 
-RggGenerator.generate_graph(NUMBER_OF_NODES, distance, False)
+RggGenerator.generate_graph(NUMBER_OF_NODES, distance, True)
 
 elapsed = time.perf_counter() - start
 print(f"Elapsed time: {elapsed:.4f} seconds")
