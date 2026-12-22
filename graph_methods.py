@@ -24,3 +24,20 @@ class GraphMethods:
                 incident_edges.append(edge)
 
         return incident_edges
+
+    @staticmethod
+    def cut_from_edges(nodes: list[Node], edges: list[Edge]):
+        """Returns a subset of edges from 'edges' that intersects with only one node
+        from 'nodes', which calculates the size of the cut using 'nodes'.
+
+        Args:
+            nodes: The list of nodes you are using to find the cut.
+            edges: The list of edges which are used to find the cut.
+        """
+        cut = []
+
+        for edge in edges:
+            if (edge.startNode in nodes and not (edge.endNode in nodes)) or (edge.endNode in nodes and not (edge.startNode in nodes)): 
+                cut.append(edge)
+
+        return cut

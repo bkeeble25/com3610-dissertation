@@ -2,7 +2,7 @@ from rgg_reader import RggReader
 import matplotlib.pyplot as plt
 
 
-reader = RggReader("graphs/graph_coords100.txt")
+reader = RggReader("graphs/graph_100.txt")
 nodes, edges = reader.read_rgg_graph()
 
 fig, ax = plt.subplots(figsize=(1, 1))
