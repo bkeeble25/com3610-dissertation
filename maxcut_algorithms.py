@@ -13,14 +13,19 @@ class MaxCutAlgorithms:
             set_b_penalty = 0
 
             # Determine the penalty of assigning a node in each iteration to A and B
-            edges_to_set_a = GraphMethods.edges_for_node(node, set_a)
-            edges_to_set_b = GraphMethods.edges_for_node(node, set_b)
+            edges_to_node = GraphMethods.edges_for_node(node, edges)
 
-            set_a_pcenalty = len(edges_to_set_a)
-            set_b_penalty = len(edges_to_set_b)
+            for edge in edges_to_node:
+                if len(set_a) > 0:
+                    if edge.startNode in set_a or edge.endNode in set_a:
+                        set_a_penalty += 1
+
+                if len(set_b) > 0:
+                    if edge.startNode in set_b or edge.endNode in set_b:
+                        set_b_penalty += 1
 
             # Assign node to set with least penalty
-            if (set_a_penalty < set_b_penalty):
+            if set_a_penalty < set_b_penalty:
                 set_a.append(node)
             else:
                 set_b.append(node)

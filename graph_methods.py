@@ -20,7 +20,7 @@ class GraphMethods:
         """
         incident_edges = []
         for edge in edges:
-            if (edge.startNode == node or edge.endNode == node):
+            if edge.startNode == node or edge.endNode == node:
                 incident_edges.append(edge)
 
         return incident_edges
